@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef1e8">
+  <meta name="description" content="Offscreen is a class prototype for sharing iPhone Screen Time with friends. A project by Dane Knudsen.">
+  <title>Offscreen by Dane Knudsen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#" aria-label="Offscreen home">Offscreen</a>
+    <nav aria-label="Page">
+      <a href="#prototype">Prototype</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <h1>Where did your screen time go?</h1>
+          <p>Offscreen lets you share your iPhone Screen Time with friends and see which apps took up their day.</p>
+          <a class="button" href="https://offscreen-production-166df77a.up.railway.app/#activity">Open the web prototype</a>
+        </div>
+        <figure class="hero-preview">
+          <img src="images/friends.webp" width="346" height="206" alt="Alex's shared Offscreen report shows 3 hours 25 minutes of screen time, including TikTok, YouTube, and Instagram.">
+          <figcaption>Friends feed with example data</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Add the 2–3 minute YouTube walkthrough here when the recording is uploaded. -->
+
+    <section id="prototype" class="wrap section split">
+      <div>
+        <h2>Screen Time is personal. Sharing should be a choice.</h2>
+        <p>Your iPhone already gives you a daily report. Offscreen explores what happens when friends can compare those days together, down to the apps they choose to share.</p>
+        <ol class="steps">
+          <li>Upload a screenshot of the daily Screen Time report from iPhone Settings.</li>
+          <li>Check the date, total, and app times before saving.</li>
+          <li>Keep it private, share the total, or share the app breakdown with accepted friends.</li>
+        </ol>
+      </div>
+      <figure class="review">
+        <img src="images/review.webp" width="346" height="750" alt="Offscreen review form showing an imported total, editable app times, and sharing set to Only me." loading="lazy">
+        <figcaption>Reviewing a report before sharing</figcaption>
+      </figure>
+    </section>
+
+    <section id="process" class="process section">
+      <div class="wrap">
+        <h2>From desktop tracker to iPhone sharing</h2>
+        <div class="process-grid">
+          <figure>
+            <img src="images/desktop.webp" width="1208" height="1000" alt="Earlier desktop version of Offscreen showing a daily activity dashboard." loading="lazy">
+            <figcaption>Earlier RescueTime prototype with example data</figcaption>
+          </figure>
+          <div>
+            <h3>Started with desktop tracking</h3>
+            <p>The first version used RescueTime to import computer usage automatically. That let me prototype friend comparisons with actual time data instead of asking people to remember how long they spent in each app.</p>
+            <h3>Put app names first</h3>
+            <p>The early friends view emphasized averages. I moved the app breakdown up so the first thing you see is what your friend spent time on.</p>
+            <h3>Rebuilt the reporting flow for iPhone</h3>
+            <p>The web prototype imports iPhone screenshots today. I’m developing a native iOS version to display your own Screen Time automatically on your device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section build" aria-labelledby="build-title">
+      <h2 id="build-title">How it works</h2>
+      <div class="build-grid">
+        <div>
+          <h3>Web app</h3>
+          <p>FastAPI serves the HTML, CSS, and JavaScript app on Railway. PostgreSQL stores accounts, friend connections, and the reports people save. Tesseract reads the screenshot so the user can review the extracted values.</p>
+        </div>
+        <div>
+          <h3>LLM coach</h3>
+          <p>The Coach uses a language model via the course’s Glassroom API. It turns a goal about screen habits into a suggestion the user can discuss and refine through follow-up messages.</p>
+        </div>
+        <div>
+          <h3>AI-assisted development</h3>
+          <p>I used a coding agent to scaffold the app, iterate on the interface, and write browser checks for importing a report and changing who can see it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="about" class="footer">
+    <div class="wrap">
+      <h2>Dane Knudsen</h2>
+      <p>I built Offscreen for ENG190BO to explore what makes screen time interesting enough to talk about with friends.</p>
+    </div>
+  </footer>
+</body>
+</html>
